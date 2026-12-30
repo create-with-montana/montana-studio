@@ -8,13 +8,16 @@
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (form._honey.value) return;
+    // The hidden spam trap can be filled by a real visitor's autofill, so it never blocks them:
+    // empty it here. Bots that post without running this script are still caught by FormSubmit.
+    form.elements._honey.value = '';
     // The subject line says which form it is and who wrote, e.g. "[OPERATIONS] New inquiry from Jane Doe"
     var subject = form.elements._subject, chosen = form.querySelectorAll('input[data-tag]:checked'), who = form.elements.name || form.elements.couple;
     subject.value = '[' + [].map.call(chosen.length ? chosen : [subject], function (x) { return x.getAttribute('data-tag'); }).join(' + ') + '] New inquiry from ' + who.value.trim();
     button.disabled = true; note.textContent = 'Sending…';
+    var stop = window.AbortController ? new AbortController() : null, wait = setTimeout(function () { if (stop) stop.abort(); }, 20000);
     fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
-      method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form)
+      method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form), signal: stop ? stop.signal : undefined
     }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (d) {
         if (String(d.success) !== 'true') throw new Error(d.message || '');
@@ -26,6 +29,6 @@
         if (/activat/i.test(err.message)) { note.textContent = 'One moment…'; form.submit(); return; }
         note.textContent = 'Something went wrong. Please email montana@createwithmontana.com.';
       })
-      .finally(function () { button.disabled = false; });
+      .finally(function () { clearTimeout(wait); button.disabled = false; });
   });
 })();

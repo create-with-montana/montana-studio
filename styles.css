@@ -152,14 +152,14 @@ h1 i, h2 i, h3 i, blockquote i { font-style: italic; letter-spacing: 0; }
 .inquiry-form .field { display: grid; gap: 6px; }
 .inquiry-form .field .cap { font-size: 8.5px; color: rgba(226,226,222,.8); }
 /* Underline fields */
-.inquiry-form input, .inquiry-form textarea { width: 100%; box-sizing: border-box; background: transparent; border: 0; border-bottom: 1px solid rgba(226,226,222,.75); border-radius: 0; color: var(--cream); font: 200 15px/1.6 var(--sans); padding: 8px 0 10px; resize: vertical; transition: border-color .25s; }
+.inquiry-form input, .inquiry-form textarea { width: 100%; box-sizing: border-box; background: transparent; border: 0; border-bottom: 1px solid rgba(226,226,222,.75); border-radius: 0; color: var(--cream); font: 400 16px/1.6 var(--sans); padding: 8px 0 10px; resize: vertical; transition: border-color .25s; }
 .inquiry-form input:focus, .inquiry-form textarea:focus { outline: none; border-bottom-color: var(--cream); }
 .inquiry-form .send { justify-content: center; }
-.inquiry-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.inquiry-form .hp { display: none; }
 .inquiry-form .send { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
 .inquiry-form .btn { cursor: pointer; font-family: var(--sans); }
 .inquiry-form .btn[disabled] { opacity: .6; cursor: default; }
-.form-note { font-family: var(--serif); font-style: italic; font-size: 16px; color: var(--cream); }
+.form-note { flex-basis: 100%; text-align: center; font-family: var(--serif); font-style: italic; font-size: 16px; color: var(--cream); }
 /* FOOTER */
 .site-foot { border-top: 1px solid var(--rule); color: var(--dust); padding: clamp(70px, 8vw, 110px) var(--edge) 0; }
 .foot-top { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, .8fr) max-content; gap: clamp(32px, 5vw, 80px); padding-bottom: clamp(60px, 7vw, 90px); }
