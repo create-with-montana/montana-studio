@@ -1,5 +1,5 @@
-// Wedding Studio: sets every card on the page in the visitor's names, date and palette,
-// then carries the names and date into the inquiry form.
+// Wedding stationery: sets the sample card in the visitor's names, date and colour scheme,
+// carries their choices into the inquiry form, and lets each package button pick itself there.
 (function () {
   var form = document.querySelector('.try-form');
   if (!form) return;
@@ -24,7 +24,7 @@
   function update() {
     var a = first.value.trim() || 'Odette', b = second.value.trim() || 'Rowan';
     put('first', a); put('second', b); put('fi', a.charAt(0)); put('si', b.charAt(0));
-    var sizes = { names: [13.2, 96], place: [17, 108], letter: [15.5, 118] };
+    var sizes = { names: [5.2, 35] };
     fit(a, 'first', sizes); fit(b, 'second', sizes);
     var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(date.value);
     if (m && +m[1] >= 2000 && +m[1] < 2100) {
@@ -41,8 +41,27 @@
       inquiry.elements.wedding_date.value = date.value;
     }
   }
+  var art = document.querySelector('.try-art'), shots = document.querySelectorAll('[data-shot]');
+  function load(s) { if (s.dataset.src) { s.src = s.dataset.src; delete s.dataset.src; } }
+  function tone(name) {
+    shots.forEach(function (s) {
+      if (s.dataset.shot !== name) return;
+      load(s);
+      (s.decode ? s.decode().catch(function () {}) : Promise.resolve()).then(function () {
+        if (form.elements.tone.value !== name) return;
+        shots.forEach(function (o) { o.classList.toggle('on', o === s); });
+        art.setAttribute('data-tone', name);
+      });
+    });
+    var field = inquiry && inquiry.elements.colours_and_theme;
+    if (field && (!field.value || field.value === field.dataset.auto)) field.value = field.dataset.auto = name.charAt(0).toUpperCase() + name.slice(1);
+  }
+  form.addEventListener('pointerenter', function () { shots.forEach(load); });
+  document.querySelectorAll('[data-pack]').forEach(function (a) {
+    a.addEventListener('click', function () { if (inquiry) inquiry.elements.package.value = a.getAttribute('data-pack'); });
+  });
   form.addEventListener('input', function (e) {
-    if (e.target.name === 'tone') { document.body.setAttribute('data-tone', e.target.value); if (inquiry) inquiry.elements.palette.value = e.target.value; }
+    if (e.target.name === 'tone') tone(e.target.value);
     else update();
   });
   form.addEventListener('submit', function (e) { e.preventDefault(); });

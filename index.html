@@ -25,7 +25,6 @@
 <link rel="preload" as="font" type="font/woff2" href="/fonts/PlayfairDisplay.woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/motion.css">
-<link rel="stylesheet" href="/stationery.css">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -185,7 +184,7 @@ if (/^#(services|studio|touchpoints|s-[a-z]+)$/.test(location.hash)) location.re
 <section class="tri" id="top">
   <div class="tri-head"><h1>Where Do You Need <i>Clarity?</i></h1></div>
   <a class="tri-p" href="/brand-studio"><img src="/images/hero-library.jpg" alt=""><span class="tri-name">Brand &amp; Digital<br>Marketing</span><span class="tri-desc">Websites, social media and everything your clients see.</span></a>
-  <a class="tri-p" href="/wedding-stationery"><img src="/images/tile-email.jpg" alt=""><span class="tri-name">Wedding<br>Stationery</span><span class="tri-desc">Invitations, menus and name cards, designed as one suite.</span></a>
+  <a class="tri-p" href="/wedding-stationery"><img src="/images/wedding/macro.webp" alt=""><span class="tri-name">Wedding<br>Stationery</span><span class="tri-desc">Invitations, menus and name cards, designed as one suite.</span></a>
   <a class="tri-p" href="/operations"><img src="/images/inquire-stairs.jpg" alt=""><span class="tri-name">Business<br>Operations</span><span class="tri-desc">The systems, people and plan that hold a business up.</span></a>
 </section>
 
@@ -205,29 +204,30 @@ if (/^#(services|studio|touchpoints|s-[a-z]+)$/.test(location.hash)) location.re
 </section>
 
 <!-- ===== WEDDING ===== -->
-<section class="chap wedding" data-tone="stucco">
+<section class="chap wedding">
   <div class="chap-text">
     <h2>Wedding Stationery</h2>
-    <p>For couples who notice paper. Every piece is drawn from the same hand, from the first envelope to the card at each place.</p>
+    <p>For couples who notice paper. Every suite is designed from a blank page, around your colours, your theme and the two of you.</p>
     <a class="btn ink" href="/wedding-stationery">See the stationery</a>
   </div>
-  <div class="door-fan" role="img" aria-label="A sample wedding stationery suite: save the date, invitation and RSVP card">
-    <div data-drift="70" style="position:absolute;left:0;top:3%;width:41%"><div class="st std alt" style="rotate:-7deg"><div class="in"><span class="s-sm">Save the date</span><span class="nums">18<br>09<br>27</span><span class="s-it">Odette &amp; Rowan</span></div></div></div>
-    <div data-drift="15" style="position:absolute;left:29%;top:5%;width:56%"><div class="st inv" style="rotate:2deg"><div class="in"><span class="s-sm">Together with their families</span><span class="names">Odette<i>and</i>Rowan</span><span class="s-sm">request the pleasure of your company<br>at their wedding</span><span class="s-it">Saturday, the eighteenth of September<br>two thousand twenty-seven</span><span class="s-sm">at four o’clock</span></div></div></div>
-    <div data-drift="-45" style="position:absolute;right:0;bottom:17%;width:46%"><div class="st rsvp" style="rotate:6deg"><div class="in"><span class="s-it big">Kindly reply</span><span class="line"></span><span class="s-sm two"><b>Accepts</b><b>Declines</b></span></div></div></div>
+  <div class="door-fan" role="img" aria-label="A wedding suite on cotton paper: save the date, invitation embossed with an olive branch, and reply card">
+    <div data-drift="70" style="position:absolute;left:0;top:6%;width:37%"><img src="/images/wedding/h-date.webp" alt="" width="520" height="1052" loading="lazy" style="rotate:-7deg"></div>
+    <div data-drift="15" style="position:absolute;left:29%;top:3%;width:57%"><img src="/images/wedding/h-card.webp" alt="" width="1000" height="1365" loading="lazy" style="rotate:2deg"></div>
+    <div data-drift="-45" style="position:absolute;right:0;bottom:12%;width:50%"><img src="/images/wedding/h-rsvp.webp" alt="" width="900" height="655" loading="lazy" style="rotate:6deg"></div>
   </div>
 </section>
 
 <!-- ===== OPERATIONS ===== -->
 <section class="chap ops">
+  <div class="chap-bg" aria-hidden="true"><img data-pan src="/images/operations/desk-after.webp" alt="" width="2000" height="1250" loading="lazy"></div>
   <div class="chap-text">
     <h2>Business Operations</h2>
-    <p>For owners who have become the bottleneck. Montana has doubled revenue for two businesses as their Operations Manager, each in a single year.</p>
+    <p>For owners who need room to breathe. Montana has doubled revenue for two businesses as their Operations Manager, each in a single year.</p>
     <a class="btn" href="/operations">See how we work</a>
   </div>
   <div class="sums">
-    <div class="sum" data-progress="enter" role="img" aria-label="A real estate business: annual revenue from $250K to more than $500K in one year"><span class="was" aria-hidden="true">Real estate, from $250K a year</span><div class="fig" aria-hidden="true"><span data-count="250,500" data-end="K+">$500K+</span></div><div class="line"></div></div>
-    <div class="sum" data-progress="enter" role="img" aria-label="A virtual assistant company: monthly revenue from $30K to $60K in one year"><span class="was" aria-hidden="true">Virtual assistant company, from $30K a month</span><div class="fig" aria-hidden="true"><span data-count="30,60" data-end="K">$60K</span></div><div class="line"></div></div>
+    <div class="sum" data-progress="enter" role="img" aria-label="A real estate business: annual revenue from $250K to more than $500K in one year"><span class="was" aria-hidden="true">Real estate, from $250K a year</span><div class="fig" aria-hidden="true"><span data-count="250,500" data-end="K+">$500K+</span></div></div>
+    <div class="sum" data-progress="enter" role="img" aria-label="A virtual assistant company: monthly revenue from $30K to $60K in one year"><span class="was" aria-hidden="true">Virtual assistant company, from $30K a month</span><div class="fig" aria-hidden="true"><span data-count="30,60" data-end="K">$60K</span></div></div>
   </div>
 </section>
 

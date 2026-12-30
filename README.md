@@ -24,7 +24,7 @@ The site is deployed with Vercel. Import this repository in Vercel and keep the 
 
 - Motion lives in `motion.js` and `motion.css`. Add `data-drift="60"` to float an element, `data-pan` to a photo inside a `.frame`, or `data-reveal` to fade something in. It switches off for visitors who prefer reduced motion.
 - The homepage (`index.html`) is the hub. Each studio has its own page: `brand-studio/`, `wedding-stationery/` and `operations/` (styled in `operations.css`).
-- Wedding Stationery is `wedding-stationery/index.html` with `wedding.css` and `wedding.js`. The cards themselves are drawn in `stationery.css`; each palette is one line at the top.
+- Wedding Stationery is `wedding-stationery/index.html` with `wedding.css` and `wedding.js`. The photographs in `images/wedding/` and `images/operations/` are original 3D renders (Blender's `bpy`), not photos of printed work. Their source is in `tools/stationery/`: `cards.js` (lettering) and `botanic.py` (artwork) draw into an `art/` folder beside the Google Fonts they use, `scenes.py` (wedding) and `ops.py` (operations) render to `out/`, and `post.py` exports to the site.
 
 ## Footer, About and legal pages
 

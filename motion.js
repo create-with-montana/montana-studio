@@ -79,8 +79,9 @@
     else if (i.kind === 'pan') i.el.style.translate = '0 ' + (v * -9).toFixed(2) + '%';
     else if (i.kind === 'light') i.words.forEach(function (w, n) { w.style.opacity = clamp(v * (i.words.length + 5) - n, .22, 5) / 5 + .2; });
     else {
-      if (i.count) v = Math.min(1, v * 1.45); // settled well before the centre of the screen
+      if (i.count && i.kind !== 'pin') v = Math.min(1, v * 1.45); // settled well before the centre of the screen
       i.el.style.setProperty('--p', v.toFixed(4));
+      if (i.kind === 'pin') v = clamp((v - .22) / .5, 0, 1); // counts while the case study photo widens
       if (i.count) i.count.textContent = '$' + (v > .995 ? i.to + i.end : Math.round((i.from + (i.to - i.from) * v) / 5) * 5 + 'K');
     }
   }

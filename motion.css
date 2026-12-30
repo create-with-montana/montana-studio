@@ -73,6 +73,7 @@ section[id], article[id] { scroll-margin-top: 90px; }
 @media (hover: hover) { .care-list:hover summary:not(:hover) { opacity: .45; } .care-list summary:hover { padding-left: 16px; } }
 @media (max-width: 860px) { .care-body { grid-template-columns: 1fr; } .care-photo { display: none; } .care-list summary::after { grid-column: 2; grid-row: 1 / 3; } .care-list summary { grid-template-columns: 1fr 11px; padding: 20px 0; } }
 
+.door-fan img { display: block; width: 100%; height: auto; }
 .door-fan { position: relative; height: clamp(440px, 47vw, 720px); }
 .btn.ink { color: var(--night); background: transparent; border-color: rgba(28,28,27,.45); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .btn.ink:hover { background: var(--night); color: var(--cream); }
@@ -118,7 +119,8 @@ section[id], article[id] { scroll-margin-top: 90px; }
 .chap p { max-width: 28rem; font-size: 16px; color: #b3aba1; }
 .chap.brand { background: var(--room); }
 .chap.wedding { background: #d9d6cf; color: var(--night); } .chap.wedding p { color: #4a433c; }
-.chap.ops { background: #40372f; } .chap.ops p { color: #cfc5b8; }
+.chap.ops { background: #2a211a; position: relative; isolation: isolate; min-height: min(100svh, 860px); } .chap.ops p { color: #e4dccf; }
+.chap-bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; } .chap-bg img { position: absolute; left: 0; top: -12%; width: 100%; height: 124%; object-fit: cover; } .chap-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(32,23,16,.86), rgba(32,23,16,.62)); }
 .chap .pair { position: relative; height: clamp(420px, 44vw, 700px); }
 .chap .pair > div { position: absolute; }
 .chap .pair .frame { width: 100%; height: 100%; }
@@ -129,9 +131,6 @@ section[id], article[id] { scroll-margin-top: 90px; }
 .sum .fig { display: flex; align-items: baseline; gap: .35em; font: 400 var(--fig, clamp(52px, 8vw, 128px))/1 var(--display); font-variant-numeric: tabular-nums; }
 .sum .fig small { font: 400 15px/1.4 var(--sans); letter-spacing: 0; white-space: nowrap; }
 .sum .was { font: 400 15px/1.5 var(--sans); color: #cfc5b8; }
-.sum .line { height: 3px; background: rgba(226,226,222,.18); position: relative; }
-.sum .line::before { content: ""; position: absolute; inset: 0; background: var(--cream); transform-origin: left; transform: scaleX(calc(.5 + .5 * var(--p, 1))); }
-.sum .line::after { content: ""; position: absolute; left: 50%; top: -7px; height: 17px; width: 1px; background: var(--cream); }
 .sums { display: grid; gap: clamp(50px, 6vw, 90px); }
 
 .hub-founder { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); background: var(--night); }
@@ -140,3 +139,4 @@ section[id], article[id] { scroll-margin-top: 90px; }
 .hub-founder h2 { font-size: clamp(32px, 3.9vw, 58px); line-height: 1.1; }
 .hub-founder p { color: #b3aba1; font-size: 16px; max-width: 31rem; }
 @media (max-width: 860px) { .hub-founder { grid-template-columns: 1fr; } .hub-founder .frame { min-height: 110vw; } }
+.tri-p[href="/wedding-stationery"]::after { background: linear-gradient(rgba(28,24,21,.62), rgba(40,32,26,.5) 45%, rgba(28,24,21,.88)); }
