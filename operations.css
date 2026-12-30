@@ -62,7 +62,7 @@ html:not(.motion) .dbl-text { position: static; width: auto; padding: 60px var(-
 @media (max-width: 860px) { .run { grid-template-columns: 1fr; } .run-pics { position: static; } .run .frame { aspect-ratio: 1; } }
 
 /* STEPS: a limestone stair, each step carrying its own words */
-.climb { position: relative; background: #c4b196; color: #2a211a; overflow: hidden; }
+.climb { position: relative; background: #c8b69f; color: #2a211a; overflow: hidden; }
 .climb h2 { position: absolute; z-index: 1; left: var(--edge); top: clamp(80px, 8vw, 130px); max-width: 8em; }
 .climb ol { list-style: none; margin: 0; padding: 0; position: relative; aspect-ratio: 2400 / 1850; background: url(/images/operations/stairs.webp) center / cover; display: grid; grid-template-columns: repeat(4, 1fr); }
 .climb li { position: relative; }
@@ -73,7 +73,7 @@ html:not(.motion) .dbl-text { position: static; width: auto; padding: 60px var(-
   .climb h2 { position: static; padding: 84px var(--edge) 40px; max-width: none; }
   .climb ol { aspect-ratio: auto; background: none; grid-template-columns: 1fr; }
   .climb li { min-height: 104vw; background: url(/images/operations/stairs.webp) no-repeat; background-size: 400% auto; }
-  .climb li:nth-child(1) { background-position: 0 100%; } .climb li:nth-child(2) { background-position: 33.33% 86%; } .climb li:nth-child(3) { background-position: 66.66% 72%; } .climb li:nth-child(4) { background-position: 100% 56%; }
+  .climb li:nth-child(1) { background-position: 0 -189vw; } .climb li:nth-child(2) { background-position: -100vw -154vw; } .climb li:nth-child(3) { background-position: -200vw -119vw; } .climb li:nth-child(4) { min-height: 122vw; background-position: -300vw -65vw; }
   .climb li > div, .climb li:nth-child(n) > div { top: auto; bottom: 0; padding: 26px var(--edge) 34px; gap: 10px; } .climb li p { font-size: 16px; max-width: 24rem; }
 }
 

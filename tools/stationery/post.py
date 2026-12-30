@@ -21,6 +21,7 @@ def go(n):
         rgb=Image.new('RGB',cv,(38,28,20)); rgb.paste(c,(p,p)); r=np.asarray(rgb,np.float32); sc=np.array([38,28,20]); col=np.where(out[...,None]>0,(r*a[...,None]+sc*(1-a[...,None])*np.clip(sh,0,.6)[...,None])/np.maximum(out,1e-4)[...,None],0)
         o=Image.fromarray(np.dstack([np.clip(col,0,255),out*255]).astype(np.uint8),'RGBA'); save(o,n,{'h-card':1000,'h-date':520,'h-rsvp':900,'h-place':700}.get(n,1200),84)
     elif n=='table': save(grade(i),n,2200,78)
+    elif n=='silk': save(grade(i),n,2000,72)
     elif n=='h-linen': save(grade(i),n,2000,60)
     elif n in('desk-before','desk-after','estate','assistant','stairs'):
         i=grade(i).resize((2000,round(i.height*2000/i.width)),Image.LANCZOS); os.makedirs(D+'../operations',exist_ok=True); i.save(D+'../operations/'+n+'.webp',quality=76,method=6); i.resize((1000,i.height//2),Image.LANCZOS).save(D+'../operations/'+n+'-s.webp',quality=74,method=6)
