@@ -9,7 +9,7 @@
 .desk img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; display: block; }
 .desk .before { background-position: 50% 60%; clip-path: inset(0 calc(50% + 50% * var(--clear)) 0 0); }
 .desk .after::after { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 46% at 50% 47%, rgba(28,20,14,.5), transparent), linear-gradient(rgba(28,20,14,.5), rgba(28,20,14,.12) 40%, rgba(28,20,14,.55)); }
-.desk .before::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(58,49,41,.62), rgba(58,49,41,.5) 45%, rgba(40,33,27,.74)); -webkit-backdrop-filter: blur(13px) saturate(.6) brightness(.8); backdrop-filter: blur(13px) saturate(.6) brightness(.8); }
+.desk .before::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(52,44,37,.72), rgba(140,126,110,.3) 32%, rgba(178,164,147,.5) 43% 58%, rgba(52,44,37,.78) 88%); -webkit-backdrop-filter: blur(20px) saturate(.45) brightness(1.02); backdrop-filter: blur(20px) saturate(.45) brightness(1.02); }
 .desk::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(50% - 50% * var(--clear)); width: 1px; background: rgba(226,226,222,.4); }
 .desk-body { align-self: center; display: grid; gap: 18px; padding-top: 110px; text-align: center; }
 .desk-body .hero-kicker .cap { color: rgba(226,226,222,.85); }
@@ -17,7 +17,8 @@
 .desk h1 .word { grid-area: 1 / 1; justify-self: center; }
 /* cutout.js lines the messy desk up inside the letters, so BREA reads as a clear window through the glass */
 .desk h1 .fogged { color: rgba(236,233,226,.6); clip-path: inset(-20% calc(50% + 50vw * var(--clear)) -20% -5%); }
-.desk h1 .fogged.cutout { color: transparent; background-image: url(/images/operations/desk-before.webp); background-repeat: no-repeat; -webkit-background-clip: text; background-clip: text; filter: brightness(1.3) contrast(.8); }
+.desk h1 .fogged.cutout { color: transparent; background-image: url(/images/operations/desk-before.webp); background-repeat: no-repeat; -webkit-background-clip: text; background-clip: text; filter: brightness(1.12) saturate(1.1); }
+.desk .hero-kicker { text-shadow: 0 1px 14px rgba(30,22,16,.6); }
 .desk-foot { padding: 0 var(--edge) 52px; display: grid; gap: 20px; justify-items: start; }
 .desk-foot p { color: rgba(236,233,226,.94); max-width: 27rem; font-size: 15px; line-height: 1.7; }
 @media (min-height: 600px) { .motion .desk-track { height: 200svh; } .motion .desk { position: sticky; top: 0; height: 100svh; min-height: 0; } .motion .desk-foot { opacity: calc(1 - var(--clear) * 1.8); } }

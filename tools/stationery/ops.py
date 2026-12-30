@@ -15,6 +15,12 @@ def book(w,h,t,c,x,y,z,rot,band=None,foil=None):
     L=leather(c); a=sheet(rect(w,h,.35),L,.18,bev=.06); b=sheet(rect(w-.5,h-.5,.1),pages(),t-.36,bev=0); b.location=(.12,0,.18); d=sheet(rect(w,h,.35),L,.18,bev=.06); d.location.z=t-.18
     sp=sheet(rect(.5,h,.05),L,t,bev=.12); sp.location.x=-w/2+.2; o=[a,b,d,sp]
     if band: k=sheet(rect(.55,h+.06,.02),silk(band,satin=True),t+.08,bev=.02); k.location=(w/2-1.8,0,-.03); o.append(k)
+    if foil:
+        g=simple(foil,.28,1)
+        for q in(.9,1.5): # two fine tooled frames on the cover
+            for rw,rh,rx,ry in((w-2*q,.13,0,h/2-q),(w-2*q,.13,0,-h/2+q),(.13,h-2*q,w/2-q,0),(.13,h-2*q,-w/2+q,0)):
+                k=sheet(rect(rw,rh,.01),g,.03,bev=0); k.location=(rx,ry,t+.01); o.append(k)
+        for yy in np.linspace(-h*.3,h*.3,5): k=sheet(rect(.5,.3,.05),g,.03,bev=0); k.location=(-w/2+2.6,yy,t+.01); o.append(k)
     return par(o,x,y,z,rot)
 BR=lambda:simple('#c8b796',.3,1)
 def pen(x,y,z,rot,c='#1d1b1a',L=13.5):
@@ -62,9 +68,12 @@ def desk(mess):
         rng=random.Random(5); names=['docA','docB','docC','docD']
         for i,(x,y,r) in enumerate([(-30,14,24),(-22,-12,-17),(-9,9,38),(5,-15,-29),(15,10,13),(28,-10,-41),(34,16,19),(-38,-4,-52),(-2,-3,-9),(20,-22,33),(40,0,8),(8,24,-20),(-14,27,12),(26,30,-33),(-40,30,30),(-27,-27,40)]): doc(names[i%4],x,y,.5+i*.22,r,['#f2ecdf','#ece2cf','#f5f0e6'][i%3],curl=rng.uniform(.3,1.5))
         for i,(x,y,r) in enumerate([(-15,-19,2.6),(24,2,3),(-33,-17,2.4),(12,17,2.8),(43,-14,2.5)]): crumple(x,y,r,i+2)
-        cup(-22,4,4,'#d9cfbf',200); cup(31,22,4.4,'#4a4038',20,full=False); book(15,21,2.2,'#5a2d22',17,-3,4.2,-37,'#2a1a12'); pen(-6,-14,4.3,63); pen(30,-2,4.6,-25,'#5a4632'); spec(-3,9,4.2,-160)
+        cup(-33,6,4,'#d9cfbf',200); cup(31,22,4.4,'#4a4038',20,full=False); 
+        G='#c9a35c'
+        for i,(c,bx,by,r) in enumerate([('#2c3a30',-19,-1,14),('#5f2016',-13.6,-2.4,3),('#75502f',-8.6,-.6,11),('#4a1a14',-3.4,-2.6,-2),('#23201d',1.6,-.8,8),('#6a2519',7.2,-2.6,-5)]): book(13,19,1.7,c,bx,by,3.6+i*1.72,r,None,G)
+        book(15,21,2.2,'#5a3a26',27,-7,4.2,-37,'#2a1a12'); pen(-9,-19,4.5,33); pen(33,5,4.6,-25,'#5a4632'); spec(-2,16,4.4,-165)
         for i,(x,y,r) in enumerate([(3,2,14),(-25,18,-20),(19,-14,30)]): place(sheet(rect(7.6,7.6,.02),paper('#d9c48e',tex='smooth'),.03),x,y,4.6+.1*i,r)
-        light(1.1,(38,-60),fill=.75,color=(.9,.93,1),fillc=(.72,.8,.92),gobo={'window':1,'gap':46,'bar':14,'dx':6}); shoot('desk-before',2400,1500,64,exposure=-.35)
+        light(2.0,(40,-55),fill=.75,color=(1,.93,.84),fillc=(.86,.88,.92),gobo={'window':1,'gap':46,'bar':14,'dx':6}); shoot('desk-before',2400,1500,48,exposure=-.35)
     else:
         for i in range(7): doc('docA',-19.5+.05*i,-2,.4+i*.06,1.5+.2*(i%3),curl=.03)
         place(sheet(rect(23,29.6,.3),paper('#b7ac9b',tex='felt'),.12),-19.5,-2,.9,1.5)

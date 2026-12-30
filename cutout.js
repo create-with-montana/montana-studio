@@ -11,7 +11,7 @@
 
   function align(c) {
     var frame = document.querySelector(c.frame);
-    if (frame) frame.querySelectorAll(c.word).forEach(function (word) { paint(c, frame, word); });
+    if (frame) document.querySelectorAll(c.word).forEach(function (word) { paint(c, frame, word); });
   }
 
   function paint(c, frame, word) {
