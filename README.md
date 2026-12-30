@@ -23,7 +23,8 @@ The site is deployed with Vercel. Import this repository in Vercel and keep the 
 - Photos live in `images/`. Keep the long edge at 2200px or less.
 
 - Motion lives in `motion.js` and `motion.css`. Add `data-drift="60"` to float an element, `data-pan` to a photo inside a `.frame`, or `data-reveal` to fade something in. It switches off for visitors who prefer reduced motion.
-- The Wedding Studio is `wedding-studio/index.html` with `wedding.css` and `wedding.js`. The cards themselves are drawn in `stationery.css`; each palette is one line at the top.
+- The homepage (`index.html`) is the hub. Each studio has its own page: `brand-studio/`, `wedding-stationery/` and `operations/` (styled in `operations.css`).
+- Wedding Stationery is `wedding-stationery/index.html` with `wedding.css` and `wedding.js`. The cards themselves are drawn in `stationery.css`; each palette is one line at the top.
 
 ## Footer, About and legal pages
 

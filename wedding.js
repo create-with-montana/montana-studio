@@ -23,8 +23,8 @@
   }
   function update() {
     var a = first.value.trim() || 'Odette', b = second.value.trim() || 'Rowan';
-    put('first', a); put('second', b);
-    var sizes = { names: [13.2, 96], place: [17, 108] };
+    put('first', a); put('second', b); put('fi', a.charAt(0)); put('si', b.charAt(0));
+    var sizes = { names: [13.2, 96], place: [17, 108], letter: [15.5, 118] };
     fit(a, 'first', sizes); fit(b, 'second', sizes);
     var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(date.value);
     if (m && +m[1] >= 2000 && +m[1] < 2100) {

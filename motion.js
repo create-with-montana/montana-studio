@@ -44,6 +44,12 @@
   var items = [];
   function add(el, kind, extra) { items.push(Object.assign({ el: el, kind: kind, now: null }, extra)); }
   all('[data-progress]').forEach(function (el) { add(el, el.getAttribute('data-progress')); });
+  // Figures: <span data-count="250,500" data-end="K+"> inside a data-progress element counts up
+  items.forEach(function (i) {
+    var c = i.el.querySelector('[data-count]'); if (!c) return;
+    var n = c.getAttribute('data-count').split(',');
+    i.count = c; i.from = +n[0]; i.to = +n[1]; i.end = c.getAttribute('data-end');
+  });
   all('[data-drift]').forEach(function (el) { add(el, 'drift', { by: parseFloat(el.getAttribute('data-drift')) }); });
   all('[data-pan]').forEach(function (el) { add(el, 'pan'); });
   all('[data-light]').forEach(function (el) { add(el, 'light', { words: words(el) }); });
@@ -72,7 +78,11 @@
     if (i.kind === 'drift') i.el.style.translate = '0 ' + (v * i.by * (small ? .35 : 1)).toFixed(1) + 'px';
     else if (i.kind === 'pan') i.el.style.translate = '0 ' + (v * -9).toFixed(2) + '%';
     else if (i.kind === 'light') i.words.forEach(function (w, n) { w.style.opacity = clamp(v * (i.words.length + 5) - n, .22, 5) / 5 + .2; });
-    else { i.el.style.setProperty('--p', v.toFixed(4)); }
+    else {
+      if (i.count) v = Math.min(1, v * 1.45); // settled well before the centre of the screen
+      i.el.style.setProperty('--p', v.toFixed(4));
+      if (i.count) i.count.textContent = '$' + (v > .995 ? i.to + i.end : Math.round((i.from + (i.to - i.from) * v) / 5) * 5 + 'K');
+    }
   }
   function frame() {
     var busy = false;
@@ -102,11 +112,3 @@
   window.addEventListener('scroll', set, { passive: true }); set();
 })();
 
-// Services list: the photo follows the service under the cursor or keyboard focus
-(function () {
-  var photos = document.querySelectorAll('.care-photo img');
-  document.querySelectorAll('.care-list a').forEach(function (a, n) {
-    function on() { photos.forEach(function (p, k) { p.classList.toggle('is-on', k === n); }); }
-    a.addEventListener('mouseenter', on); a.addEventListener('focus', on);
-  });
-})();

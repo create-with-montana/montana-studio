@@ -1,0 +1,55 @@
+/* BUSINESS OPERATIONS: deep walnut, and everything finding its place */
+.ops-page { --walnut-deep: #3a322b; background: var(--walnut-deep); }
+.ops-page p { color: #cfc5b8; }
+.ops-page main h2 { font-size: clamp(34px, 4.6vw, 68px); line-height: 1.05; }
+
+/* HERO: loose slips of paper settle into order as you scroll */
+.motion .order-track { height: 280vh; }
+.order { --o: clamp(0, (var(--p, 1) - .06) / .7, 1); --m: calc(1 - var(--o) * var(--o) * (3 - 2 * var(--o))); position: relative; min-height: 100svh; overflow: hidden; display: grid; grid-template-rows: auto 1fr; gap: 4vh; padding: 128px var(--edge) 44px; }
+.motion .order { position: sticky; top: 0; height: 100svh; min-height: 0; }
+.order .bg { position: absolute; inset: -6%; z-index: 0; background: url(/images/inquire-stairs.jpg) center 45% / cover; opacity: .2; filter: saturate(.4); transform: translateY(calc((var(--p, 1) - .5) * -7%)); }
+.order-head { position: relative; display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: end; gap: 20px 60px; }
+.order-head h1 { font: 400 min(9.6vw, 19svh)/.95 var(--display); }
+.order-head h1 span { display: block; white-space: nowrap; }
+.order-head p { color: var(--cream); font-size: 16px; max-width: 25rem; padding-bottom: 1vh; }
+.board { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2vw, 34px); align-content: center; }
+.board > div { display: grid; gap: clamp(9px, 1.5svh, 16px); align-content: start; }
+.board h2 { font: italic 400 clamp(19px, 1.7vw, 25px)/1.3 var(--serif) !important; padding-bottom: 10px; border-bottom: 1px solid rgba(226,226,222,.4); opacity: clamp(0, var(--o) * 3 - 2, 1); }
+.slip { background: #e6e2da; color: var(--night); padding: clamp(11px, 2svh, 21px) clamp(12px, 1.3vw, 22px); font-size: clamp(14px, 1.15vw, 17px); font-weight: 400; line-height: 1.3; box-shadow: 0 12px 26px -10px rgba(0,0,0,.55); transform: translate(calc(var(--x) * var(--m)), calc(var(--y) * var(--m))) rotate(calc(var(--r) * var(--m))); }
+.slip:nth-child(3n) { background: var(--greige); }
+@media (max-width: 760px) { .order { padding-top: 104px; padding-bottom: 24px; gap: 3vh; } .order-head { grid-template-columns: 1fr; } .order-head h1 { font-size: 15.5vw; } .board { grid-template-columns: 1fr 1fr; gap: 18px 14px; } .board h2 { padding-bottom: 5px; } .slip { padding: 1.15svh 12px; } .board > div { gap: 7px; } }
+
+.ops-lead { background: #e2e0da; padding: clamp(100px, 13vw, 200px) var(--edge); }
+.ops-lead p { color: var(--night); margin-inline: auto; max-width: 25ch; font: 400 clamp(29px, 4.1vw, 60px)/1.2 var(--serif); letter-spacing: -.01em; text-align: center; text-wrap: balance; }
+
+/* CASE STUDIES */
+.cases { padding: clamp(100px, 11vw, 180px) var(--edge); }
+.cases > h2 { margin-bottom: clamp(60px, 8vw, 120px); }
+.case { --fig: clamp(76px, 17vw, 290px); padding: clamp(40px, 5vw, 70px) 0 clamp(90px, 11vw, 180px); border-top: 1px solid rgba(226,226,222,.28); }
+.case:last-child { padding-bottom: 0; }
+.case-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 60px; margin-bottom: clamp(40px, 6vw, 90px); }
+.case h3 { font-size: clamp(27px, 3vw, 44px); line-height: 1.1; }
+.case-top p { font-size: 17px; max-width: 32rem; }
+.case .sum .fig { letter-spacing: -.02em; }
+.case .ends { display: flex; justify-content: space-between; font-size: 15px; color: #cfc5b8; }
+.case .ends span:first-child { width: 50%; text-align: right; padding-right: 14px; }
+@media (max-width: 760px) { .case-top { grid-template-columns: 1fr; } }
+
+/* WHAT WE RUN */
+.run { background: var(--night); padding: clamp(90px, 11vw, 170px) var(--edge); display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 50px clamp(40px, 7vw, 120px); align-items: start; }
+.run .frame { aspect-ratio: 4 / 5; position: sticky; top: 110px; }
+.run h2 { margin-bottom: clamp(36px, 4vw, 60px); }
+.run article { padding: 30px 0; border-top: 1px solid var(--rule); display: grid; gap: 8px; }
+.run h3 { font-size: clamp(23px, 2.1vw, 31px); line-height: 1.15; }
+.run article p { color: #b3aba1; max-width: 34rem; }
+@media (max-width: 860px) { .run { grid-template-columns: 1fr; } .run .frame { position: relative; top: 0; aspect-ratio: 1; } }
+
+/* STEPS, climbing left to right */
+.climb { background: var(--greige); color: var(--night); padding: clamp(90px, 10vw, 160px) var(--edge) 0; overflow: hidden; }
+.climb ol { list-style: none; margin: clamp(10px, 2vw, 30px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; }
+.climb li { background: var(--shade); color: var(--ink2, var(--night)); padding: 28px clamp(18px, 2vw, 34px) 34px; display: grid; gap: 10px; align-content: start; min-height: var(--h); }
+.climb h3 { font-size: clamp(21px, 1.9vw, 28px); line-height: 1.15; } .climb li p { color: inherit; opacity: .88; }
+@media (max-width: 860px) { .climb { padding-inline: 0; } .climb h2 { padding-inline: var(--edge); } .climb ol { grid-template-columns: 1fr; margin-top: 40px; } .climb li { min-height: 0; padding-inline: var(--edge); } }
+.ops-page .site-foot { background: var(--night); }
+.belief { padding: clamp(100px, 12vw, 190px) var(--edge); display: grid; gap: 30px; justify-items: center; text-align: center; }
+.belief blockquote { font-size: clamp(29px, 4.1vw, 60px); line-height: 1.18; max-width: 24ch; }
