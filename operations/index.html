@@ -88,7 +88,7 @@
     <div class="before" aria-hidden="true"><img src="/images/operations/desk-before.webp" srcset="/images/operations/desk-before-s.webp 1000w, /images/operations/desk-before.webp 2000w" sizes="100vw" alt="" width="2000" height="1250"></div>
     <div class="desk-body">
       <p class="hero-kicker"><span class="cap">Business operations management</span><span class="from">Room to</span></p>
-      <h1>Breathe.</h1>
+      <h1><span class="visually-hidden">Business operations management: room to breathe.</span><span class="word fogged" aria-hidden="true">Breathe.</span><span class="word clear" aria-hidden="true">Breathe.</span></h1>
     </div>
     <div class="desk-foot">
       <p>For founders whose business now needs them for everything. We take on the operations, so you can get back to the work, and the life, you built it for.</p>
@@ -100,10 +100,14 @@
 <!-- ===== LEAD ===== -->
 <section class="ops-lead">
   <p data-light>You built something people want. We build <i>what holds it up:</i> the systems, the people and the plan behind the work.</p>
-  <div class="lead-pics">
-    <figure data-drift="50"><div class="frame" data-reveal="open"><img data-pan src="/images/tile-website.jpg" alt="Hands writing in an open notebook on a dark table" loading="lazy"></div></figure>
-    <figure data-drift="-60"><div class="frame" data-reveal="open"><img data-pan src="/images/tile-presence.jpg" alt="Someone reading quietly by a window at the end of the day" loading="lazy"></div></figure>
-  </div>
+</section>
+
+<!-- ===== OURS / YOURS: scrolling hands more of the picture back to the founder ===== -->
+<section class="share" data-progress="pass">
+  <figure class="ours"><img src="/images/tile-website.jpg" alt="Hands writing in an open notebook on a dark table" width="900" height="1350" loading="lazy">
+    <figcaption><h2>Ours</h2><p>The follow-ups, the scheduling, the reports and the systems that keep it all moving.</p></figcaption></figure>
+  <figure class="yours"><img src="/images/tile-presence.jpg" alt="Someone reading quietly by a window at the end of the day" width="900" height="1350" loading="lazy">
+    <figcaption><h2>Yours</h2><p>The work only you can do, and an evening with nothing left on the list.</p></figcaption></figure>
 </section>
 
 <!-- ===== CASE STUDIES: the photograph doubles as the revenue does ===== -->
@@ -111,14 +115,14 @@
   <div class="cases-head"><h2 data-reveal>Two Businesses, <i>Doubled.</i></h2><p data-reveal>Montana was Operations Manager for both. Each took one year.</p></div>
   <div class="dbl left" data-progress="pin">
     <article class="dbl-in">
-      <div class="dbl-text"><h3>A Real Estate Business</h3><p>Montana joined as Operations Manager and took annual revenue from $250K to more than $500K in one year.</p></div>
+      <div class="dbl-text"><h3>A Real Estate Business</h3><dl><div><dt>We looked</dt><dd>Montana went through everything the agent did in a day, a week and a month.</dd></div><div><dt>We lifted</dt><dd>As much of it as possible was systemized, automated and taken off the agent’s plate.</dd></div><div><dt>It grew</dt><dd>The hours went back into the few things only the agent could do. That brought in more business, with a seamless operation behind it.</dd></div></dl></div>
       <div class="dbl-img"><img src="/images/operations/estate.webp" srcset="/images/operations/estate-s.webp 1000w, /images/operations/estate.webp 2000w" sizes="100vw" alt="Architectural model of a house standing on its floor plans, beside a brass key" width="2000" height="1250" loading="lazy" decoding="async"></div>
       <div class="dbl-fig" role="img" aria-label="Annual revenue grew from $250K to more than $500K in one year"><small aria-hidden="true"><span class="was">Where it began</span><span class="now">One year later</span></small><span class="n" data-count="250,500" data-end="K+" aria-hidden="true">$500K+</span><small class="unit" aria-hidden="true">in annual revenue</small></div>
     </article>
   </div>
   <div class="dbl right" data-progress="pin">
     <article class="dbl-in">
-      <div class="dbl-text"><h3>A Virtual Assistant Company</h3><p>As Operations Manager, Montana took monthly revenue from $30K to $60K in one year.</p></div>
+      <div class="dbl-text"><h3>A Virtual Assistant Company</h3><dl><div><dt>We looked</dt><dd>Montana studied how the company ran, and which activities were bringing in business.</dd></div><div><dt>We built</dt><dd>Those activities became repeatable systems, instead of starting from scratch each time.</dd></div><div><dt>It grew</dt><dd>With the systems in place, the work that generates business could finally scale.</dd></div></dl></div>
       <div class="dbl-img"><img src="/images/operations/assistant.webp" srcset="/images/operations/assistant-s.webp 1000w, /images/operations/assistant.webp 2000w" sizes="100vw" alt="An open planner with a calm, handwritten week and a pen resting on the page" width="2000" height="1250" loading="lazy" decoding="async"></div>
       <div class="dbl-fig" role="img" aria-label="Monthly revenue grew from $30K to $60K in one year"><small aria-hidden="true"><span class="was">Where it began</span><span class="now">One year later</span></small><span class="n" data-count="30,60" data-end="K" aria-hidden="true">$60K</span><small class="unit" aria-hidden="true">in monthly revenue</small></div>
     </article>
@@ -140,16 +144,19 @@
   </div>
 </section>
 
-<!-- ===== STEPS: written on the stone ===== -->
-<section class="climb">
-  <h2 data-reveal>One Step at <i>a Time</i></h2>
+<!-- ===== STEPS: a tangle of threads, combed straight as you scroll (steps.js) ===== -->
+<div class="comb-track">
+<section class="comb" id="process">
+  <h2>One Step at <i>a Time</i></h2>
+  <canvas aria-hidden="true"></canvas>
   <ol>
-    <li><div data-reveal><h3>Listen</h3><p>We learn how the business runs today, and where it takes more from you than it should.</p></div></li>
-    <li><div data-reveal><h3>Map</h3><p>Everything goes on one page: the people, the tools, the steps and the gaps.</p></div></li>
-    <li><div data-reveal><h3>Build</h3><p>We put the systems in place, write them down and bring your team along.</p></div></li>
-    <li><div data-reveal><h3>Run</h3><p>We stay beside you, managing the day to day and refining as you grow.</p></div></li>
+    <li><h3>Listen</h3><p>We learn how the business runs today, and where it takes more from you than it should.</p></li>
+    <li><h3>Map</h3><p>Everything goes on one page: the people, the tools, the steps and the gaps.</p></li>
+    <li><h3>Build</h3><p>We put the systems in place, write them down and bring your team along.</p></li>
+    <li><h3>Run</h3><p>We stay beside you, managing the day to day and refining as you grow.</p></li>
   </ol>
 </section>
+</div>
 
 <!-- ===== THE PERSON ===== -->
 <section class="belief">
@@ -167,7 +174,8 @@
   <div class="pane">
     <h2 class="look"><span class="above">Make Room to</span> <span class="cut"><i>Breathe.</i></span></h2>
     <form class="inquiry-form" action="https://formsubmit.co/montana@createwithmontana.com" method="POST">
-      <input type="hidden" name="_subject" value="New operations inquiry from montanastudio.ca">
+      <input type="hidden" name="_subject" value="[OPERATIONS] New inquiry" data-tag="OPERATIONS">
+      <input type="hidden" name="sent_from" value="Business Operations form">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_next" value="https://montanastudio.ca/thank-you">
       <input type="hidden" name="_captcha" value="false">
@@ -176,10 +184,11 @@
         <label class="field"><span class="cap">Name</span><input type="text" name="name" autocomplete="name" required></label>
         <label class="field"><span class="cap">Email</span><input type="email" name="email" autocomplete="email" required></label>
       </div>
-      <label class="field"><span class="cap">Message</span><textarea name="message" rows="4" required></textarea></label>
+      <label class="field"><span class="cap">Business name</span><input type="text" name="business" autocomplete="organization"></label>
+      <label class="field"><span class="cap">What is taking the most from you right now?</span><textarea name="message" rows="4" required></textarea></label>
       <div class="send"><button class="btn" type="submit">Send inquiry</button><p class="form-note" role="status" aria-live="polite"></p></div>
     </form>
-    <p class="inquire-note">Tell us how your business runs today and what is taking the most from you. We reply within two business days to book a consultation.</p>
+    <p class="inquire-note">We reply within two business days to book a consultation.</p>
   </div>
 </section>
 </main>
@@ -221,6 +230,7 @@
   </div>
 </footer>
 <script src="/motion.js" defer></script>
+<script src="/steps.js" defer></script>
 <script src="/cutout.js" defer></script>
 <script src="/menu.js" defer></script>
 <script src="/inquire.js" defer></script>

@@ -81,7 +81,7 @@
     else {
       if (i.count && i.kind !== 'pin') v = Math.min(1, v * 1.45); // settled well before the centre of the screen
       i.el.style.setProperty('--p', v.toFixed(4));
-      if (i.kind === 'pin') v = clamp((v - .22) / .5, 0, 1); // counts while the case study photo widens
+      if (i.kind === 'pin') v = clamp((v - .34) / .44, 0, 1); // counts while the case study photo widens
       if (i.count) i.count.textContent = '$' + (v > .995 ? i.to + i.end : Math.round((i.from + (i.to - i.from) * v) / 5) * 5 + 'K');
     }
   }

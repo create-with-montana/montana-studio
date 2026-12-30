@@ -9,6 +9,9 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (form._honey.value) return;
+    // The subject line says which form it is and who wrote, e.g. "[OPERATIONS] New inquiry from Jane Doe"
+    var subject = form.elements._subject, chosen = form.querySelectorAll('input[data-tag]:checked'), who = form.elements.name || form.elements.couple;
+    subject.value = '[' + [].map.call(chosen.length ? chosen : [subject], function (x) { return x.getAttribute('data-tag'); }).join(' + ') + '] New inquiry from ' + who.value.trim();
     button.disabled = true; note.textContent = 'Sending…';
     fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
       method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form)

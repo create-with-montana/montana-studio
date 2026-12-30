@@ -1,11 +1,12 @@
 // Glass cutouts: paints the section photo inside the frosted letters, aligned
 // with the photo behind the glass, so the letters read as a clear window.
-// Used by the hero (CLARITY) and the inquiry section (Clarity.).
+// Used by the heroes (CLARITY, BREATHE) and the inquiry section (Clarity.).
 (function () {
   if (!CSS.supports('(background-clip: text) or (-webkit-background-clip: text)')) return;
   var sets = [
     { frame: '.hero', word: '.split-head .fogged', on: 'cutout', w: 2200, h: 1467 },       // images/hero-library.jpg
-    { frame: '.inquire', word: '.look .cut', on: 'cutout', w: 1650, h: 2200 }  // images/inquire-stairs.jpg
+    { frame: '.desk .before', word: '.desk h1 .fogged', on: 'cutout', w: 2000, h: 1250 }, // images/operations/desk-before.webp
+    { frame: 'body:not(.wed):not(.ops-page) .inquire', word: '.look .cut', on: 'cutout', w: 1650, h: 2200 }  // images/inquire-stairs.jpg
   ];
 
   function align(c) {
