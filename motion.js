@@ -72,7 +72,7 @@
     if (i.kind === 'drift') i.el.style.translate = '0 ' + (v * i.by * (small ? .35 : 1)).toFixed(1) + 'px';
     else if (i.kind === 'pan') i.el.style.translate = '0 ' + (v * -9).toFixed(2) + '%';
     else if (i.kind === 'light') i.words.forEach(function (w, n) { w.style.opacity = clamp(v * (i.words.length + 5) - n, .22, 5) / 5 + .2; });
-    else { i.el.style.setProperty('--p', v.toFixed(4)); if (i.on) i.on(v); }
+    else { i.el.style.setProperty('--p', v.toFixed(4)); }
   }
   function frame() {
     var busy = false;
@@ -87,26 +87,6 @@
   }
   function wake() { if (!running) { running = true; requestAnimationFrame(frame); } }
 
-  // Touchpoints: one pinned stage, one touchpoint in focus at a time
-  var track = document.querySelector('.tp-track');
-  if (track) {
-    var stops = all('.tp'), marks = all('.tp-list button'), at = -1;
-    var show = function (p) {
-      var n = clamp(Math.floor(p * stops.length), 0, stops.length - 1);
-      if (n === at) return;
-      at = n;
-      stops.forEach(function (s, k) { s.classList.toggle('is-on', k === n); });
-      marks.forEach(function (m, k) { if (k === n) m.setAttribute('aria-current', 'step'); else m.removeAttribute('aria-current'); });
-    };
-    items.forEach(function (i) { if (i.el === track) i.on = show; });
-    marks.forEach(function (m, k) {
-      m.addEventListener('click', function () {
-        var top = track.getBoundingClientRect().top + window.scrollY;
-        window.scrollTo({ top: top + (track.offsetHeight - vh) * (k + .5) / stops.length, behavior: 'smooth' });
-      });
-    });
-  }
-
   window.addEventListener('scroll', wake, { passive: true });
   window.addEventListener('resize', measure);
   window.addEventListener('load', measure);
@@ -120,4 +100,13 @@
   if (!bar) return;
   function set() { bar.classList.toggle('solid', window.scrollY > window.innerHeight * .12); }
   window.addEventListener('scroll', set, { passive: true }); set();
+})();
+
+// Services list: the photo follows the service under the cursor or keyboard focus
+(function () {
+  var photos = document.querySelectorAll('.care-photo img');
+  document.querySelectorAll('.care-list a').forEach(function (a, n) {
+    function on() { photos.forEach(function (p, k) { p.classList.toggle('is-on', k === n); }); }
+    a.addEventListener('mouseenter', on); a.addEventListener('focus', on);
+  });
 })();
