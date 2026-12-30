@@ -90,6 +90,14 @@ html:not(.motion) .dbl-text { position: static; width: auto; padding: 60px var(-
   .comb li { min-height: 46svh; align-content: center; } .comb h3 { font-size: 34px; }
 }
 
+/* PRICING: one rate, on a pane of glass over the linen table */
+.rate { background: #cdbba2 url(/images/operations/assistant.webp) 62% 0 / max(175vw, 1900px) auto no-repeat; color: var(--night); padding: clamp(90px, 11vw, 180px) var(--edge); }
+.rate-pane { max-width: 1180px; margin-inline: auto; padding: clamp(36px, 5.4vw, 84px); display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 44px clamp(36px, 6vw, 100px); align-items: end; background: rgba(244,238,228,.5); border: 1px solid rgba(255,252,246,.6); box-shadow: 0 30px 80px rgba(70,50,30,.16); -webkit-backdrop-filter: blur(18px) saturate(.8); backdrop-filter: blur(18px) saturate(.8); }
+.rate-main { display: grid; gap: clamp(30px, 4.6vw, 72px); }
+.rate-fig { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 20px; } .rate-fig span { font: 400 clamp(104px, 15vw, 228px)/.8 var(--display); letter-spacing: -.03em; } .rate-fig small { font: italic 400 clamp(24px, 2.3vw, 34px)/1 var(--serif); }
+.rate-text { display: grid; gap: 18px; justify-items: start; } .rate-text p { color: #41372e; font-size: 17px; line-height: 1.65; max-width: 27rem; } .rate-text p:first-child { color: var(--night); font: 400 clamp(23px, 2.1vw, 31px)/1.25 var(--serif); } .rate-text .under { margin-top: 14px; }
+@media (max-width: 860px) { .rate-pane { grid-template-columns: 1fr; } }
+
 /* THE PERSON */
 .belief { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; background: var(--linen); color: var(--night); }
 .belief .frame { height: clamp(520px, 60vw, 960px); } .belief .frame img { object-position: 50% 20%; }
