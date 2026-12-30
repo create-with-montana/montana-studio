@@ -4,7 +4,7 @@
 (function () {
   var form = document.querySelector('.inquiry-form');
   if (!form || !window.fetch) return;
-  var note = form.querySelector('.form-note'), button = form.querySelector('button');
+  var note = form.querySelector('.form-note'), button = form.querySelector('button'), label = button.textContent;
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -14,7 +14,7 @@
     // The subject line says which form it is and who wrote, e.g. "[OPERATIONS] New inquiry from Jane Doe"
     var subject = form.elements._subject, chosen = form.querySelectorAll('input[data-tag]:checked'), who = form.elements.name || form.elements.couple;
     subject.value = '[' + [].map.call(chosen.length ? chosen : [subject], function (x) { return x.getAttribute('data-tag'); }).join(' + ') + '] New inquiry from ' + who.value.trim();
-    button.disabled = true; note.textContent = 'Sending…';
+    button.disabled = true; button.textContent = 'Sending…'; note.textContent = '';
     var stop = window.AbortController ? new AbortController() : null, wait = setTimeout(function () { if (stop) stop.abort(); }, 20000);
     fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
       method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form), signal: stop ? stop.signal : undefined
@@ -26,9 +26,9 @@
       .catch(function (err) {
         // Until the form is activated, FormSubmit wants one normal (non-AJAX) send, which
         // shows its own page and emails the activation link to montana@createwithmontana.com
-        if (/activat/i.test(err.message)) { note.textContent = 'One moment…'; form.submit(); return; }
-        note.textContent = 'Something went wrong. Please email montana@createwithmontana.com.';
+        if (/activat/i.test(err.message)) { form.submit(); return; }
+        note.textContent = 'That did not go through. Please try again, or use the email address at the foot of this page.';
       })
-      .finally(function () { clearTimeout(wait); button.disabled = false; });
+      .finally(function () { clearTimeout(wait); button.disabled = false; button.textContent = label; });
   });
 })();

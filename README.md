@@ -29,3 +29,5 @@ The site is deployed with Vercel. Import this repository in Vercel and keep the 
 ## Footer, About and legal pages
 
 The footer is shared by every page. Edit it (or the About page, or the legal text in `tools/legal/`) in `tools/build_pages.py`, then run `python3 tools/build_pages.py` to regenerate `index.html`'s footer, `about/`, `privacy/`, `terms-and-conditions/` and `disclaimers/`.
+
+- CSS and JS links end in `?v=2`. Raise the number on every page when those files change, so returning visitors never run an old copy. The inquiry forms were edited by hand after the About page was last generated, so carry those edits over before regenerating it.
