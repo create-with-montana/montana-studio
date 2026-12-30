@@ -112,3 +112,19 @@
   window.addEventListener('scroll', set, { passive: true }); set();
 })();
 
+// Brand Studio services: the photo follows the row under the cursor, in focus or open,
+// and links such as /brand-studio#s-web open their row
+(function () {
+  var rows = document.querySelectorAll('.care-list details'), photos = document.querySelectorAll('.care-photo img');
+  if (!rows.length) return;
+  rows.forEach(function (row, n) {
+    function on() { photos.forEach(function (p, k) { p.classList.toggle('is-on', k === n); }); }
+    row.addEventListener('mouseenter', on); row.addEventListener('focusin', on);
+    row.addEventListener('toggle', function () { if (row.open) on(); });
+  });
+  function openLinked() {
+    var row = location.hash.indexOf('#s-') === 0 && document.getElementById(location.hash.slice(1));
+    if (row) { row.open = true; row.scrollIntoView({ block: 'start', behavior: 'instant' }); }
+  }
+  window.addEventListener('hashchange', openLinked); window.addEventListener('load', openLinked); openLinked();
+})();
