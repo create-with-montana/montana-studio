@@ -28,8 +28,6 @@ section[id], article[id] { scroll-margin-top: 90px; }
 /* HERO: the fog slides off the photo as you scroll */
 .hero { --clear: clamp(0, var(--p, 0) * 1.25, 1); --seam: calc(50% - 50% * var(--clear)); min-height: 100svh; grid-template-rows: 1fr auto; }
 .hero-body { padding-top: 120px; }
-/* The see-through letters: the photo, lifted with a veil of Stucco so they read against the fog */
-.split-head .fogged.cutout { background-image: linear-gradient(rgba(226,226,222,.46), rgba(226,226,222,.46)), url(/images/hero-library.jpg); filter: brightness(1.2); }
 .hero-foot { align-content: end; max-width: calc(50% + 2vw); }
 .clear-note { opacity: calc(.35 + .65 * var(--clear)); }
 @media (max-width: 760px) { .hero-foot { max-width: none; } .hero-foot p { color: var(--cream); } .hero::after { background: linear-gradient(rgba(28,28,27,.35), rgba(28,28,27,.1) 30%, rgba(28,28,27,.82) 72%); } }
