@@ -8,7 +8,9 @@
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (form._honey.value) return;
+    // The hidden spam trap can be filled by a real visitor's autofill, so it never blocks them:
+    // empty it here. Bots that post without running this script are still caught by FormSubmit.
+    form.elements._honey.value = '';
     button.disabled = true; note.textContent = 'Sending…';
     fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
       method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form)
