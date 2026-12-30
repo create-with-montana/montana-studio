@@ -4,7 +4,7 @@
 (function () {
   if (!CSS.supports('(background-clip: text) or (-webkit-background-clip: text)')) return;
   var sets = [
-    { frame: '.hero', word: '.split-head .fogged', on: 'cutout', w: 2200, h: 1467 },       // images/hero-library.jpg
+    { frame: '.hero', word: '.split-head .fogged', on: 'cutout', w: 1467, h: 2200 },       // images/hero-library.jpg
     { frame: '.inquire', word: '.look .cut', on: 'cutout', w: 1650, h: 2200 }  // images/inquire-stairs.jpg
   ];
 

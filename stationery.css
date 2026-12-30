@@ -1,0 +1,46 @@
+/* STATIONERY: every card is live type, sized in cqw so it scales like a printed piece.
+   data-tone on a parent recolours the whole suite. Used by the homepage doorway and the Wedding Studio. */
+[data-tone] { --paper: #efede7; --ink: #1c1c1b; --soft: #6a5d52; --alt: #232221; --alt-ink: #e2e2de; --alt-soft: #b7ac9b; --env: #2b2a28; --env-in: #6a5d52; }
+[data-tone="onyx"] { --paper: #232221; --ink: #e9e7e1; --soft: #b7ac9b; --alt: #efede7; --alt-ink: #1c1c1b; --alt-soft: #6a5d52; --env: #cfc6b8; --env-in: #1c1c1b; }
+[data-tone="greige"] { --paper: #cbc1b2; --ink: #1c1c1b; --soft: #54493f; --alt: #efede7; --alt-ink: #1c1c1b; --alt-soft: #6a5d52; --env: #6a5d52; --env-in: #efede7; }
+[data-tone="walnut"] { --paper: #efede7; --ink: #4f4339; --soft: #7a6b5e; --alt: #5d5047; --alt-ink: #efeae1; --alt-soft: #cdbfab; --env: #5d5047; --env-in: #cbc1b2; }
+
+.st { position: relative; width: 100%; container-type: inline-size; aspect-ratio: 5 / 7; background-color: var(--paper); color: var(--ink); text-align: center; transition: background-color .8s, color .8s;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .36 0 0 0 0 .32 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+  box-shadow: inset 0 0 0 .5px rgba(255,255,255,.25), 0 1px 2px rgba(28,22,16,.28), 0 10px 18px -6px rgba(28,22,16,.28), 0 34px 60px -18px rgba(28,22,16,.42); }
+.st.alt { background-color: var(--alt); color: var(--alt-ink); --soft: var(--alt-soft); }
+.st .in { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5cqw; padding: 9cqw; }
+.st .in > * { max-width: 100%; }
+.s-sm { font: 400 2.75cqw/1.75 var(--sans); letter-spacing: .13em; text-transform: uppercase; }
+.s-it { font: italic 400 4.3cqw/1.5 var(--serif); color: var(--soft); transition: color .8s; }
+.st .mono { font: 6cqw/1 var(--display); letter-spacing: .06em; }
+.st .mono::before, .st .mono::after { content: ""; display: inline-block; width: 9cqw; height: 1px; background: currentColor; vertical-align: middle; margin: 0 3cqw; opacity: .5; }
+
+.inv .names { font: 13.2cqw/1.02 var(--display); overflow-wrap: anywhere; }
+.names i { display: block; font: italic 5.6cqw/1.7 var(--serif); color: var(--soft); }
+.inv::after { content: ""; position: absolute; inset: 4.5cqw; border: 1px solid currentColor; opacity: .28; pointer-events: none; }
+.std .nums { font: 34cqw/.86 var(--display); margin-block: 3cqw; }
+.std .s-sm { font-size: 3.6cqw; } .std .s-it { font-size: 6cqw; }
+.rsvp { aspect-ratio: 7 / 5; }
+.rsvp .in { gap: 6cqw; }
+.rsvp .s-it.big { font-size: 9cqw; line-height: 1.1; color: inherit; }
+.rsvp .line { width: 74%; border-bottom: 1px solid currentColor; opacity: .5; height: 5cqw; }
+.rsvp .two { display: flex; gap: 11cqw; } .rsvp .two b { font-weight: 400; } .rsvp .two b::before { content: ""; display: inline-block; width: 2.6cqw; height: 2.6cqw; border: 1px solid currentColor; margin-right: 2.4cqw; vertical-align: -.3cqw; }
+.det { aspect-ratio: 5 / 7; }
+.det .in { justify-content: space-evenly; gap: 2cqw; }
+.det h4, .menu-card h4 { margin: 0; font: 10cqw/1 var(--display); }
+.det div p { font: 300 3.7cqw/1.6 var(--sans); }
+.menu-card { aspect-ratio: 4 / 9; }
+.menu-card .in { gap: 9cqw; }
+.menu-card h4 { font-size: 17cqw; }
+.menu-card .s-it { font-size: 7cqw; } .menu-card p { font: 300 5.9cqw/1.55 var(--sans); }
+.tnum { aspect-ratio: 4 / 6; }
+.tnum .n { font: 74cqw/.8 var(--display); } .tnum .s-sm { font-size: 5cqw; }
+.place { aspect-ratio: 7 / 4; }
+.place .in { gap: 4cqw; }
+.place .n { font: 17cqw/1 var(--display); } .place .s-sm { font-size: 3.6cqw; }
+.place::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 9%; background: linear-gradient(rgba(0,0,0,.13), transparent); }
+.thx .n { font: italic 17cqw/1.05 var(--serif); }
+.thx { aspect-ratio: 7 / 5; }
+.prog .in { justify-content: space-between; padding-block: 14cqw; }
+.prog .n { font: 15cqw/1 var(--display); }

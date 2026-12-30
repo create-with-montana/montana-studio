@@ -22,6 +22,9 @@ The site is deployed with Vercel. Import this repository in Vercel and keep the 
 - Each homepage section is a commented block in both `index.html` and `styles.css`, so it can be refined one section at a time.
 - Photos live in `images/`. Keep the long edge at 2200px or less.
 
+- Motion lives in `motion.js` and `motion.css`. Add `data-drift="60"` to float an element, `data-pan` to a photo inside a `.frame`, or `data-reveal` to fade something in. It switches off for visitors who prefer reduced motion.
+- The Wedding Studio is `wedding-studio/index.html` with `wedding.css` and `wedding.js`. The cards themselves are drawn in `stationery.css`; each palette is one line at the top.
+
 ## Footer, About and legal pages
 
 The footer is shared by every page. Edit it (or the About page, or the legal text in `tools/legal/`) in `tools/build_pages.py`, then run `python3 tools/build_pages.py` to regenerate `index.html`'s footer, `about/`, `privacy/`, `terms-and-conditions/` and `disclaimers/`.

@@ -31,7 +31,7 @@ def crumbs(name, path):
 
 def header(current=''):
     """Glass header with the full menu, shared by every page except the homepage."""
-    links = [('/#services', 'Services'), ('/#studio', 'The Studio'), ('/about', 'About'), ('/#testimonials', 'Testimonials'), ('/#inquire', 'Inquire')]
+    links = [('/#services', 'Services'), ('/wedding-studio', 'Wedding Studio'), ('/#studio', 'The Studio'), ('/about', 'About'), ('/#testimonials', 'Testimonials'), ('/#inquire', 'Inquire')]
     items = '\n'.join(f'      <li><a href="{h}"' + (' aria-current="page"' if h == current else '') + f'>{t}</a></li>' for h, t in links)
     return f'''<header class="glass-head">
   <div class="nav">
@@ -48,22 +48,24 @@ FOOTER = '''<!-- ===== FOOTER ===== -->
   <div class="foot-top">
     <div class="foot-brand">
       <a href="/" class="foot-logo"><img src="/images/logo-light.png" alt="MONTANA Studio" width="148" height="30"></a>
-      <p>MONTANA Studio is a brand management studio based in Ontario, Canada. Our team looks after social media, website design and development, SEO and GEO, Shopify and e-commerce, email marketing and the systems behind them, for founders across Canada and beyond.</p>
+      <p>MONTANA Studio is a brand management studio based in Ontario, Canada. Our team looks after social media, website design and development, digital asset design, SEO and GEO, Shopify and e-commerce, email marketing and the workflows behind them, for founders across Canada and beyond.</p>
     </div>
     <nav class="foot-col" aria-label="Services">
       <h2 class="cap">Services</h2>
       <ul>
         <li><a href="/#s-social">Social Media Management</a></li>
         <li><a href="/#s-web">Website Design &amp; Development</a></li>
+        <li><a href="/#s-assets">Digital Asset Design</a></li>
         <li><a href="/#s-seo">SEO &amp; GEO</a></li>
         <li><a href="/#s-shop">E-Commerce &amp; Shopify</a></li>
         <li><a href="/#s-email">Email &amp; Campaign Management</a></li>
-        <li><a href="/#s-systems">Digital Presence Management</a></li>
+        <li><a href="/#s-systems">Workflows &amp; Systems Management</a></li>
       </ul>
     </nav>
     <nav class="foot-col" aria-label="Studio">
       <h2 class="cap">Studio</h2>
       <ul>
+        <li><a href="/wedding-studio">Wedding Studio</a></li>
         <li><a href="/#studio">The Studio</a></li>
         <li><a href="/about">About</a></li>
         <li><a href="/#testimonials">Testimonials</a></li>
@@ -115,6 +117,7 @@ def page(slug, title, desc, body_md):
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/motion.css">
 </head>
 <body class="legal-page">
 {header()}
@@ -123,6 +126,7 @@ def page(slug, title, desc, body_md):
 {md(body_md)}
 </main>
 {FOOTER}
+<script src="/motion.js" defer></script>
 <script src="/menu.js" defer></script>
 </body>
 </html>
@@ -195,6 +199,7 @@ ABOUT = f'''<!doctype html>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/motion.css">
 <script type="application/ld+json">
 {FAQ_LD}
 </script>
@@ -245,6 +250,7 @@ ABOUT = f'''<!doctype html>
 {INQUIRE}
 </main>
 {FOOTER}
+<script src="/motion.js" defer></script>
 <script src="/menu.js" defer></script>
 <script src="/cutout.js" defer></script>
 <script src="/inquire.js" defer></script>
@@ -265,6 +271,7 @@ THANKS = f'''<!doctype html>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/motion.css">
 </head>
 <body>
 {header()}
@@ -279,6 +286,7 @@ THANKS = f'''<!doctype html>
   </section>
 </main>
 {FOOTER}
+<script src="/motion.js" defer></script>
 <script src="/menu.js" defer></script>
 <script src="/cutout.js" defer></script>
 </body>
@@ -286,17 +294,16 @@ THANKS = f'''<!doctype html>
 '''
 (REPO / 'thank-you').mkdir(exist_ok=True); (REPO / 'thank-you' / 'index.html').write_text(THANKS)
 
-# Homepage footer
-idx = REPO / 'index.html'
-s = idx.read_text()
-a = s.index('<!-- ===== FOOTER ===== -->'); b = s.index('</footer>') + len('</footer>')
-s = s[:a] + FOOTER + s[b:]
-idx.write_text(s)
+# Homepage and Wedding Studio footers (the rest of both pages is edited by hand)
+for idx in (REPO / 'index.html', REPO / 'wedding-studio' / 'index.html'):
+    s = idx.read_text()
+    a = s.index('<!-- ===== FOOTER ===== -->'); b = s.index('</footer>') + len('</footer>')
+    idx.write_text(s[:a] + FOOTER + s[b:])
 
 # Crawl files: sitemap, robots (welcomes search and AI crawlers) and llms.txt (a plain summary for AI assistants)
 import datetime
 today = datetime.date.today().isoformat()
-urls = [('/', '1.0'), ('/about', '0.8'), ('/privacy', '0.3'), ('/terms-and-conditions', '0.3'), ('/disclaimers', '0.3')]
+urls = [('/', '1.0'), ('/wedding-studio', '0.9'),('/about', '0.8'), ('/privacy', '0.3'), ('/terms-and-conditions', '0.3'), ('/disclaimers', '0.3')]
 (REPO / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join(f'  <url><loc>https://montanastudio.ca{u}</loc><lastmod>{today}</lastmod><priority>{p}</priority></url>\n' for u, p in urls) + '</urlset>\n')
 (REPO / 'robots.txt').write_text('''# MONTANA Studio: search engines and AI assistants are welcome
@@ -346,7 +353,9 @@ Sitemap: https://montanastudio.ca/sitemap.xml
 - [SEO & GEO](https://montanastudio.ca/#s-seo): technical SEO, content, local search, AI search visibility, reporting
 - [E-Commerce & Shopify](https://montanastudio.ca/#s-shop): Shopify builds, migrations, products, apps, store management
 - [Email & Campaign Management](https://montanastudio.ca/#s-email): strategy, copy, design, automations, reporting
-- [Digital Presence Management](https://montanastudio.ca/#s-systems): courses, lead funnels, CRMs, workflows, integrations
+- [Digital Asset Design](https://montanastudio.ca/#s-assets): social templates, brand graphics, guides, presentations, client documents
+- [Workflows & Systems Management](https://montanastudio.ca/#s-systems): workflows, CRMs, lead funnels, courses, integrations
+- [Wedding Studio](https://montanastudio.ca/wedding-studio): wedding stationery, including invitations, RSVP cards, save the dates, menu cards, table numbers and name cards
 
 ## Pages
 

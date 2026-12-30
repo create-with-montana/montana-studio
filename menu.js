@@ -31,5 +31,5 @@
   close.addEventListener('click', function () { shut(); });
   panel.querySelectorAll('nav a').forEach(function (a) { a.addEventListener('click', function () { shut(true); }); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) shut(); });
-  window.addEventListener('resize', function () { if (!panel.hidden && window.innerWidth > 760) shut(true); });
+  window.addEventListener('resize', function () { if (!panel.hidden && window.innerWidth > 980) shut(true); });
 })();

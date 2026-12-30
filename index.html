@@ -33,6 +33,8 @@
 <link rel="preload" as="font" type="font/woff2" href="/fonts/PlayfairDisplay.woff2" crossorigin>
 <link rel="preload" as="image" href="/images/hero-library.jpg">
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/motion.css">
+<link rel="stylesheet" href="/stationery.css">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -71,6 +73,8 @@
     "Social media management",
     "Website design",
     "Web development",
+    "Digital asset design",
+    "Wedding stationery design",
     "Search engine optimization",
     "Generative engine optimization",
     "Shopify",
@@ -91,6 +95,32 @@
     "@type": "OfferCatalog",
     "name": "Brand management services",
     "itemListElement": [
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Digital Asset Design",
+       "description": "Social templates, brand graphics, guides, presentations and client documents designed as one set.",
+       "url": "https://montanastudio.ca/#s-assets",
+       "provider": {
+        "@id": "https://montanastudio.ca/#studio-org"
+       },
+       "areaServed": "Canada"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Wedding Stationery Design",
+       "description": "Save the dates, invitations, RSVP cards, menu cards, table numbers and name cards designed as one suite.",
+       "url": "https://montanastudio.ca/wedding-studio",
+       "provider": {
+        "@id": "https://montanastudio.ca/#studio-org"
+       },
+       "areaServed": "Canada"
+      }
+     },
      {
       "@type": "Offer",
       "itemOffered": {
@@ -160,8 +190,8 @@
       "@type": "Offer",
       "itemOffered": {
        "@type": "Service",
-       "name": "Digital Presence Management",
-       "description": "Courses, lead funnels, CRMs, workflows and integrations set up, connected and documented.",
+       "name": "Workflows & Systems Management",
+       "description": "Workflows, CRMs, lead funnels, courses and integrations set up, connected and documented.",
        "url": "https://montanastudio.ca/#s-systems",
        "provider": {
         "@id": "https://montanastudio.ca/#studio-org"
@@ -216,13 +246,12 @@
 </script>
 </head>
 <body>
-<!-- ===== HERO ===== -->
-<header class="hero" id="top">
-  <div class="fog" aria-hidden="true"></div>
+<div class="topbar">
   <div class="nav">
     <a class="wordmark" href="#top"><img src="images/logo-light.png" alt="MONTANA Studio" width="148" height="30"></a>
     <ul>
       <li><a href="#services">Services</a></li>
+      <li><a href="/wedding-studio">Wedding Studio</a></li>
       <li><a href="#studio">The Studio</a></li>
       <li><a href="/about">About</a></li>
       <li><a href="#testimonials">Testimonials</a></li>
@@ -230,6 +259,11 @@
     </ul>
     <button class="menu" type="button">Menu</button>
   </div>
+</div>
+<!-- ===== HERO ===== -->
+<div class="hero-track" data-progress="pin">
+<header class="hero" id="top">
+  <div class="fog" aria-hidden="true"></div>
   <div class="hero-body">
     <p class="hero-kicker"><span class="cap">Brand management studio</span><span class="from">Discover your</span></p>
     <h1 class="split-head"><span class="visually-hidden">MONTANA Studio, brand management studio: discover your clarity.</span><span class="word fogged" aria-hidden="true">Clarity.</span><span class="word clear" aria-hidden="true">Clarity.</span></h1>
@@ -240,13 +274,14 @@
   </div>
   <span class="clear-note" aria-hidden="true">Clear, considered, uniquely yours.</span>
 </header>
+</div>
 
 <main>
 
 <!-- ===== STATEMENT ===== -->
 <section class="statement" id="about">
   <div class="statement-inner">
-    <p class="lead">We bring <i>clarity</i> to your brand online. Websites, social media, Shopify stores and the systems behind them, handled by <i>one full team.</i></p>
+    <p class="lead" data-light>We bring <i>clarity</i> to your brand online. Social media, websites, digital design and the systems behind them, handled by <i>one full team.</i></p>
     <div class="cols">
       <p>Most founders end up juggling freelancers, logins and a list that never gets shorter. We bring it all under one roof, with a team that knows your brand and keeps every part of it consistent.</p>
       <p>Behind each client is a dedicated studio lead and the specialists the work calls for: content, design, development and operations. You will always know what was done, and what comes next.</p>
@@ -254,20 +289,90 @@
   </div>
 </section>
 
-<!-- ===== SERVICE TILES ===== -->
-<section class="filed" id="services-tiles" aria-label="Services">
-  <div class="row">
-    <a class="tile photo" href="#s-social" style="--img:url(images/tile-social.jpg)"><h3>Social Media<br>Management</h3></a>
-    <a class="tile photo" href="#s-email" style="--img:url(images/tile-email.jpg)"><h3>Email &amp; Campaign<br>Management</h3></a>
-    <a class="tile photo" href="#s-systems" style="--img:url(images/tile-presence.jpg)"><h3>Digital Presence<br>Management</h3></a>
-    <a class="tile photo" href="#s-shop" style="--img:url(images/tile-shop.jpg)"><h3>E-Commerce<br>&amp; Shopify</h3></a>
-    <a class="tile photo" href="#s-web" style="--img:url(images/tile-website.jpg)"><h3>Website Design<br>&amp; Development</h3></a>
-    <a class="tile photo" href="#s-seo" style="--img:url(images/tile-seo.jpg)"><h3>SEO<br>&amp; GEO</h3></a>
+<!-- ===== TOUCHPOINTS: one pinned stage, six places a client meets the brand ===== -->
+<section class="tp-track" id="touchpoints" data-progress="pin" aria-labelledby="tp-title">
+  <div class="tp-stage">
+    <div class="tp-head">
+      <span class="cap">Brand touchpoint management</span>
+      <h2 id="tp-title">Every Place a Client <i>Meets</i> Your Brand.</h2>
+    </div>
+    <ol class="tp-list">
+      <li><button type="button">Finding you</button></li>
+      <li><button type="button">Looking closer</button></li>
+      <li><button type="button">Recognizing you</button></li>
+      <li><button type="button">Buying</button></li>
+      <li><button type="button">Hearing from you</button></li>
+      <li><button type="button">Being looked after</button></li>
+    </ol>
+
+    <article class="tp">
+      <div class="tp-text"><h3>They find you.</h3><p>In a feed, in a search, or in an answer from ChatGPT. We plan and post your social media, and make sure you come up when someone is looking.</p><a class="under" href="#s-social">Social media and SEO</a></div>
+      <div class="tp-art" role="img" aria-label="A planned social media grid beside a search result">
+        <div class="a-grid"><i class="ph" style="--img:url(/images/tile-social.jpg)"></i><i class="t">Clear</i><i class="ph" style="--img:url(/images/tile-seo.jpg)"></i><i class="t d">Considered</i><i class="ph" style="--img:url(/images/tile-shop.jpg)"></i><i class="ph" style="--img:url(/images/tile-email.jpg)"></i><i class="ph" style="--img:url(/images/studio-walk.jpg)"></i><i class="ph" style="--img:url(/images/tile-website.jpg)"></i><i class="t">Yours</i></div>
+        <div class="a-search sh"><span class="q">brand studio ontario</span><b>MONTANA Studio</b><span>Brand management studio in Ontario, Canada.</span></div>
+      </div>
+    </article>
+
+    <article class="tp">
+      <div class="tp-text"><h3>They look closer.</h3><p>Your website answers the questions they haven’t asked yet. We design it, build it, host it and keep it current.</p><a class="under" href="#s-web">Website design</a></div>
+      <div class="tp-art" role="img" aria-label="A website shown on a desktop browser and a phone">
+        <div class="a-win sh"><span class="bar">montanastudio.ca</span><div class="ph" style="--img:linear-gradient(rgba(28,28,27,.3),rgba(28,28,27,.3)),url(/images/hero-library.jpg)">Clarity.</div></div>
+        <div class="a-phone sh"><div class="ph" style="--img:url(/images/inquire-stairs.jpg)"></div><div>Clear, considered, <i>uniquely yours.</i></div></div>
+      </div>
+    </article>
+
+    <article class="tp">
+      <div class="tp-text"><h3>They recognize you.</h3><p>The same mark, type and colour wherever they turn. We design the templates, guides, graphics and documents your brand uses every day.</p><a class="under" href="#s-assets">Digital asset design</a></div>
+      <div class="tp-art" role="img" aria-label="A logo, a story template, a type specimen and a colour palette">
+        <div class="a-mark"><img src="/images/logo-light.png" alt=""></div>
+        <div class="a-story ph sh" style="--img:linear-gradient(transparent 40%,rgba(28,28,27,.75)),url(/images/tile-seo.jpg)"><span>A slower <i>morning.</i></span></div>
+        <div class="a-type sh"><small>Playfair Display</small><span>A<i>a</i></span></div>
+        <div class="a-sw sh"><i style="background:#1c1c1b"></i><i style="background:#6a5d52"></i><i style="background:#b7ac9b"></i><i style="background:#e2e2de"></i></div>
+      </div>
+    </article>
+
+    <article class="tp">
+      <div class="tp-text"><h3>They buy.</h3><p>A Shopify store with the same care as the rest of your brand, set up so your team can run it day to day without calling us.</p><a class="under" href="#s-shop">E-commerce and Shopify</a></div>
+      <div class="tp-art" role="img" aria-label="A product page for a woven leather bag">
+        <div class="a-shop ph" style="--img:url(/images/tile-shop.jpg)"></div>
+        <div class="a-buy sh"><b>The Woven <i>Bag</i></b><span>Black leather, brass hardware.</span><span class="go">Add to bag</span></div>
+      </div>
+    </article>
+
+    <article class="tp">
+      <div class="tp-text"><h3>They hear from you.</h3><p>Newsletters, launches and campaigns, written and designed in your voice and sent when they should be.</p><a class="under" href="#s-email">Email and campaigns</a></div>
+      <div class="tp-art" role="img" aria-label="An envelope and a designed email newsletter">
+        <div class="a-env ph" style="--img:url(/images/tile-email.jpg)"></div>
+        <div class="a-mail sh"><span>From the studio</span><div class="ph" style="--img:url(/images/tile-social.jpg)"></div><div><b>The new season, <i>quietly.</i></b>A first look, before anyone else.</div></div>
+      </div>
+    </article>
+
+    <article class="tp">
+      <div class="tp-text"><h3>They feel looked after.</h3><p>Behind it all, the workflows that welcome, remind and follow up. We map them, connect the tools and document every step.</p><a class="under" href="#s-systems">Workflows and systems</a></div>
+      <div class="tp-art" role="img" aria-label="A client workflow from inquiry to check-in, connected through a CRM">
+        <svg class="a-flow" viewBox="0 0 600 500" aria-hidden="true">
+          <path pathLength="1" d="M110 75H300V165"/>
+          <path pathLength="1" d="M390 190H490V265"/>
+          <path pathLength="1" d="M300 215V290"/>
+          <path pathLength="1" d="M210 190H110V265"/>
+          <path pathLength="1" d="M300 340V400"/>
+          <path pathLength="1" d="M390 425H420"/>
+          <g><rect x="20" y="50" width="180" height="50"/><text x="110" y="80">Inquiry</text></g>
+          <g class="hot"><rect x="210" y="165" width="180" height="50"/><text x="300" y="195">Your CRM</text></g>
+          <g><rect x="400" y="265" width="180" height="50"/><text x="490" y="295">Proposal</text></g>
+          <g><rect x="20" y="265" width="180" height="50"/><text x="110" y="295">Reminders</text></g>
+          <g><rect x="210" y="290" width="180" height="50"/><text x="300" y="320">Welcome</text></g>
+          <g><rect x="210" y="400" width="180" height="50"/><text x="300" y="430">Onboarding</text></g>
+          <g><rect x="420" y="400" width="160" height="50"/><text x="500" y="430">Check-in</text></g>
+        </svg>
+      </div>
+    </article>
   </div>
 </section>
 
 <!-- ===== UNIQUELY / YOURS INTERLUDE ===== -->
-<section class="split-word photo" aria-label="Uniquely yours">
+<section class="split-word" aria-label="Uniquely yours" data-progress="enter">
+  <div class="frame"><img data-pan src="/images/interlude-car.jpg" alt="" loading="lazy"></div>
   <div class="inner">
     <span class="big">Uniquely</span>
     <span class="tiny">from fog to clarity,<br>with every detail<br>cared for</span>
@@ -275,39 +380,73 @@
   </div>
 </section>
 
-<!-- ===== SERVICES INDEX ===== -->
+<!-- ===== SERVICES ===== -->
 <section class="index" id="services">
   <div class="intro">
     <span class="cap" style="color:var(--dust)">The services</span>
-    <h2>Every<i>thing</i> Your Brand Needs Online, Under One Roof.</h2>
-    <p>Every package is shaped around you. Choose one service or several, and we will build a plan around what your brand needs.</p>
-    <a class="btn" href="#inquire" style="justify-self:start">Inquire</a>
+    <h2 data-reveal>Every<i>thing</i> Your Brand Needs, Under One Roof.</h2>
+    <p data-reveal>Every package is shaped around you. Choose one service or several, and we will build a plan around what your brand needs.</p>
   </div>
-  <div>
-    <article class="svc" id="s-social">
-      <h3>Social Media Management</h3>
-      <div class="what"><p>Monthly packages that cover the plan, the content, the captions, the posting and a clear report at the end of each month.</p><ul class="incl" aria-label="Included"><li>Strategy</li><li>Content Creation</li><li>Scheduling</li><li>Engagement</li><li>Reporting &amp; Analytics</li></ul></div>
-    </article>
-    <article class="svc" id="s-web">
-      <h3>Website Design &amp; Development</h3>
-      <div class="what"><p>Design, development and ongoing care for a site that feels like your brand and works as hard as you do.</p><ul class="incl" aria-label="Included"><li>Design</li><li>Development</li><li>Hosting</li><li>Monthly Care</li></ul></div>
-    </article>
-    <article class="svc" id="s-seo">
-      <h3>SEO &amp; GEO</h3>
-      <div class="what"><p>We make sure the right people find you, on Google and in the answers AI tools like ChatGPT give.</p><ul class="incl" aria-label="Included"><li>Technical SEO</li><li>Content</li><li>Local Search</li><li>AI Search</li><li>Reporting &amp; Analytics</li></ul></div>
-    </article>
-    <article class="svc" id="s-shop">
-      <h3>E-Commerce &amp; Shopify</h3>
-      <div class="what"><p>Shopify builds and migrations for product brands, set up so your team can run the store day to day without calling us.</p><ul class="incl" aria-label="Included"><li>Shopify Builds</li><li>Migrations</li><li>Products</li><li>Apps</li><li>Store Management</li></ul></div>
-    </article>
-    <article class="svc" id="s-email">
-      <h3>Email &amp; Campaign Management</h3>
-      <div class="what"><p>Newsletters, launches and campaigns written, designed and sent for you, so your list hears from you consistently and in your voice.</p><ul class="incl" aria-label="Included"><li>Strategy</li><li>Copy</li><li>Design</li><li>Automations</li><li>Reporting &amp; Analytics</li></ul></div>
-    </article>
-    <article class="svc" id="s-systems">
-      <h3>Digital Presence Management</h3>
-      <div class="what"><p>The back end of a modern brand. We set up and connect the tools, then document them so the business runs without you chasing it.</p><ul class="incl" aria-label="Included"><li>Courses</li><li>Lead Funnels</li><li>CRMs</li><li>Workflows</li><li>Integrations</li></ul></div>
-    </article>
+  <div class="svc-cols">
+    <div class="svc-col">
+      <article class="svc" id="s-social">
+        <div class="frame" data-reveal="open"><img data-pan src="/images/tile-social.jpg" alt="" loading="lazy"></div>
+        <h3>Social Media Management</h3>
+        <div class="what"><p>Monthly packages that cover the plan, the content, the captions, the posting and a clear report at the end of each month.</p><ul class="incl" aria-label="Included"><li>Strategy</li><li>Content Creation</li><li>Scheduling</li><li>Engagement</li><li>Reporting &amp; Analytics</li></ul></div>
+      </article>
+      <article class="svc" id="s-assets">
+        <div class="frame wide" data-reveal="open"><div class="svc-art" aria-hidden="true"><span class="m">M</span><span class="aa">Aa</span><span class="sw"></span></div></div>
+        <h3>Digital Asset Design</h3>
+        <div class="what"><p>The pieces your brand reaches for every day, designed as one set so everything you send, post or present looks like it came from you.</p><ul class="incl" aria-label="Included"><li>Social Templates</li><li>Brand Graphics</li><li>Guides &amp; PDFs</li><li>Presentations</li><li>Client Documents</li></ul></div>
+      </article>
+      <article class="svc" id="s-email">
+        <div class="frame" data-reveal="open"><img data-pan src="/images/tile-email.jpg" alt="" loading="lazy"></div>
+        <h3>Email &amp; Campaign Management</h3>
+        <div class="what"><p>Newsletters, launches and campaigns written, designed and sent for you, so your list hears from you consistently and in your voice.</p><ul class="incl" aria-label="Included"><li>Strategy</li><li>Copy</li><li>Design</li><li>Automations</li><li>Reporting &amp; Analytics</li></ul></div>
+      </article>
+      <article class="svc" id="s-seo">
+        <div class="frame wide" data-reveal="open"><img data-pan src="/images/tile-seo.jpg" alt="" loading="lazy"></div>
+        <h3>SEO &amp; GEO</h3>
+        <div class="what"><p>We make sure the right people find you, on Google and in the answers AI tools like ChatGPT give.</p><ul class="incl" aria-label="Included"><li>Technical SEO</li><li>Content</li><li>Local Search</li><li>AI Search</li><li>Reporting &amp; Analytics</li></ul></div>
+      </article>
+    </div>
+    <div class="svc-col" data-drift="90">
+      <article class="svc" id="s-web">
+        <div class="frame" data-reveal="open"><img data-pan src="/images/tile-website.jpg" alt="" loading="lazy"></div>
+        <h3>Website Design &amp; Development</h3>
+        <div class="what"><p>Design, development and ongoing care for a site that feels like your brand and works as hard as you do.</p><ul class="incl" aria-label="Included"><li>Design</li><li>Development</li><li>Hosting</li><li>Monthly Care</li></ul></div>
+      </article>
+      <article class="svc" id="s-shop">
+        <div class="frame" data-reveal="open"><img data-pan src="/images/tile-shop.jpg" alt="" loading="lazy"></div>
+        <h3>E-Commerce &amp; Shopify</h3>
+        <div class="what"><p>Shopify builds and migrations for product brands, set up so your team can run the store day to day without calling us.</p><ul class="incl" aria-label="Included"><li>Shopify Builds</li><li>Migrations</li><li>Products</li><li>Apps</li><li>Store Management</li></ul></div>
+      </article>
+      <article class="svc" id="s-systems">
+        <div class="frame" data-reveal="open"><img data-pan src="/images/tile-presence.jpg" alt="" loading="lazy"></div>
+        <h3>Workflows &amp; Systems Management</h3>
+        <div class="what"><p>The back end of a modern brand. We set up and connect the tools, then document them so the business runs without you chasing it.</p><ul class="incl" aria-label="Included"><li>Workflows</li><li>CRMs</li><li>Lead Funnels</li><li>Courses</li><li>Integrations</li></ul></div>
+      </article>
+      <div class="svc-next" data-reveal>
+        <h3>Not Sure Where to <i>Begin?</i></h3>
+        <p>Tell us what is taking up your time. We will suggest what to hand over first.</p>
+        <a class="btn" href="#inquire">Inquire</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WEDDING STUDIO DOORWAY ===== -->
+<section class="door" id="wedding" data-tone="stucco">
+  <div class="door-text">
+    <span class="cap">Also at the studio</span>
+    <h2>Wedding<br>Studio</h2>
+    <p>Stationery designed as one suite, from the save the date on the fridge to the name card at the table. Invitations, RSVP cards, menus, table numbers and everything between.</p>
+    <a class="btn ink" href="/wedding-studio">Visit the Wedding Studio</a>
+  </div>
+  <div class="door-fan" role="img" aria-label="A sample wedding stationery suite: save the date, invitation and RSVP card">
+    <div data-drift="70" style="position:absolute;left:0;top:3%;width:41%"><div class="st std alt" style="rotate:-7deg"><div class="in"><span class="s-sm">Save the date</span><span class="nums">18<br>09<br>27</span><span class="s-it">Odette &amp; Rowan</span></div></div></div>
+    <div data-drift="15" style="position:absolute;left:29%;top:5%;width:56%"><div class="st inv" style="rotate:2deg"><div class="in"><span class="s-sm">Together with their families</span><span class="names">Odette<i>and</i>Rowan</span><span class="s-sm">request the pleasure of your company<br>at their wedding</span><span class="s-it">Saturday, the eighteenth of September<br>two thousand twenty-seven</span><span class="s-sm">at four o’clock</span></div></div></div>
+    <div data-drift="-45" style="position:absolute;right:0;bottom:17%;width:46%"><div class="st rsvp" style="rotate:6deg"><div class="in"><span class="s-it big">Kindly reply</span><span class="line"></span><span class="s-sm two"><b>Accepts</b><b>Declines</b></span></div></div></div>
   </div>
 </section>
 
@@ -315,7 +454,7 @@
 <section class="studio" id="studio">
   <div class="text">
     <span class="cap" style="color:var(--dust)">The studio</span>
-    <h2>A Full Team, One Point of Con<i>tact.</i></h2>
+    <h2 data-reveal>A Full Team, One Point of Con<i>tact.</i></h2>
     <p class="motto">Strategy. Operations. Brand.</p>
     <p>MONTANA Studio is a boutique business studio helping founders build businesses that are beautiful, efficient, and built to scale.</p>
     <p>Our work lives at the intersection of strategy, operations, systems, and brand, because lasting growth doesn’t come from one area alone. It happens when every part of the business works together.</p>
@@ -323,8 +462,8 @@
     <p class="motto">Driven by integrity. Rooted in kindness. Committed to your growth.</p>
     <div class="actions"><a class="btn" href="#inquire">Inquire</a></div>
   </div>
-  <div class="photo" role="img" aria-label="Three women walking across a city street in tailored jackets and heels, photographed from behind"></div>
-  <div class="roles" aria-labelledby="how">
+  <div class="frame"><img data-pan src="/images/studio-walk.jpg" alt="Three women walking across a city street in tailored jackets and heels, photographed from behind" loading="lazy"></div>
+  <div class="roles" aria-labelledby="how" data-progress="pass">
     <h3 class="how-title" id="how">How It <i>Works</i></h3>
     <div class="step"><span class="cap">Discovery</span><p>We begin with a deep dive into your business, your goals and the clients you most want to reach. Nothing is templated. Everything that follows is built from what we learn here.</p></div>
     <div class="step"><span class="cap">Strategy</span><p>We shape a plan around your goals and your ideal client: which services you need, what each touchpoint should say, and how it all fits together.</p></div>
@@ -337,7 +476,7 @@
 <section class="kind" id="testimonials">
   <div class="text">
     <span class="cap">Testimonials</span>
-    <div class="reviews" aria-label="Client testimonials">
+    <div class="reviews" data-reveal="clear" aria-label="Client testimonials">
       <figure class="review">
         <blockquote>“She has an amazing eye for detail and perfectly captured the aesthetic I was going for.”</blockquote>
         <p>I cannot recommend Montana enough! She is my go-to person for everything and has been since I opened my business, handling my VA work and designing my brand logo, building my website… everything. She’s responsive, talented, and unmatched in her field.</p>
@@ -380,22 +519,24 @@
   <div class="foot-top">
     <div class="foot-brand">
       <a href="/" class="foot-logo"><img src="/images/logo-light.png" alt="MONTANA Studio" width="148" height="30"></a>
-      <p>MONTANA Studio is a brand management studio based in Ontario, Canada. Our team looks after social media, website design and development, SEO and GEO, Shopify and e-commerce, email marketing and the systems behind them, for founders across Canada and beyond.</p>
+      <p>MONTANA Studio is a brand management studio based in Ontario, Canada. Our team looks after social media, website design and development, digital asset design, SEO and GEO, Shopify and e-commerce, email marketing and the workflows behind them, for founders across Canada and beyond.</p>
     </div>
     <nav class="foot-col" aria-label="Services">
       <h2 class="cap">Services</h2>
       <ul>
         <li><a href="/#s-social">Social Media Management</a></li>
         <li><a href="/#s-web">Website Design &amp; Development</a></li>
+        <li><a href="/#s-assets">Digital Asset Design</a></li>
         <li><a href="/#s-seo">SEO &amp; GEO</a></li>
         <li><a href="/#s-shop">E-Commerce &amp; Shopify</a></li>
         <li><a href="/#s-email">Email &amp; Campaign Management</a></li>
-        <li><a href="/#s-systems">Digital Presence Management</a></li>
+        <li><a href="/#s-systems">Workflows &amp; Systems Management</a></li>
       </ul>
     </nav>
     <nav class="foot-col" aria-label="Studio">
       <h2 class="cap">Studio</h2>
       <ul>
+        <li><a href="/wedding-studio">Wedding Studio</a></li>
         <li><a href="/#studio">The Studio</a></li>
         <li><a href="/about">About</a></li>
         <li><a href="/#testimonials">Testimonials</a></li>
@@ -414,6 +555,7 @@
     <nav aria-label="Legal"><a href="/privacy">Privacy</a><a href="/terms-and-conditions">Terms &amp; Conditions</a><a href="/disclaimers">Disclaimers</a></nav>
   </div>
 </footer>
+<script src="motion.js" defer></script>
 <script src="cutout.js" defer></script>
 <script src="menu.js" defer></script>
 <script src="services.js" defer></script>

@@ -15,7 +15,9 @@
 - [SEO & GEO](https://montanastudio.ca/#s-seo): technical SEO, content, local search, AI search visibility, reporting
 - [E-Commerce & Shopify](https://montanastudio.ca/#s-shop): Shopify builds, migrations, products, apps, store management
 - [Email & Campaign Management](https://montanastudio.ca/#s-email): strategy, copy, design, automations, reporting
-- [Digital Presence Management](https://montanastudio.ca/#s-systems): courses, lead funnels, CRMs, workflows, integrations
+- [Digital Asset Design](https://montanastudio.ca/#s-assets): social templates, brand graphics, guides, presentations, client documents
+- [Workflows & Systems Management](https://montanastudio.ca/#s-systems): workflows, CRMs, lead funnels, courses, integrations
+- [Wedding Studio](https://montanastudio.ca/wedding-studio): wedding stationery, including invitations, RSVP cards, save the dates, menu cards, table numbers and name cards
 
 ## Pages
 
