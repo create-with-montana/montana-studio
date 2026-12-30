@@ -91,7 +91,7 @@ html:not(.motion) .dbl-text { position: static; width: auto; padding: 60px var(-
 }
 
 /* PRICING: one quiet line beside one photograph */
-.rate { background: #efe9df; color: var(--night); padding: clamp(100px, 12vw, 190px) var(--edge); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 32vw); gap: 60px clamp(48px, 9vw, 160px); align-items: center; }
+.rate { background: #efe9df; color: var(--night); padding: clamp(100px, 12vw, 190px) var(--edge); display: grid; grid-template-columns: minmax(0, 29rem) minmax(0, clamp(320px, 32vw, 520px)); justify-content: center; gap: 60px clamp(48px, 7vw, 120px); align-items: center; }
 .rate .frame { aspect-ratio: 4 / 5; width: 100%; } .rate .frame img { object-position: 60% 20%; }
 .rate-text { display: grid; gap: 24px; justify-items: start; } .rate-text p { color: #54493f; max-width: 29rem; font-size: 16px; }
 .rate-text .rate-line { color: var(--night); font: 400 clamp(23px, 2.1vw, 31px)/1.4 var(--serif); max-width: 19em; margin-top: 10px; text-wrap: balance; } .rate-text .under { margin-top: 16px; }
